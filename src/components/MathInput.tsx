@@ -25,7 +25,7 @@ export function MathInput({ latex, label, autoFocus, onChange, onEnter, onFocus 
     const el = new MathfieldElement()
     el.setAttribute('aria-label', label)
     el.mathVirtualKeyboardPolicy = 'manual'
-    el.smartMode = true
+    el.smartMode = false
     el.smartFence = true
     el.value = initial.current
     const handle = {
@@ -65,6 +65,24 @@ export function MathInput({ latex, label, autoFocus, onChange, onEnter, onFocus 
     el.addEventListener('focus', focus)
     el.addEventListener('keydown', key, true)
     host.current.appendChild(el)
+    el.inlineShortcuts = {
+      ...el.inlineShortcuts,
+      abs: '\\operatorname{abs}',
+      log: '\\operatorname{log}',
+      ln: '\\operatorname{ln}',
+      floor: '\\operatorname{floor}',
+      ceil: '\\operatorname{ceil}',
+      round: '\\operatorname{round}',
+      sign: '\\operatorname{sign}',
+      asin: '\\arcsin',
+      acos: '\\arccos',
+      atan: '\\arctan',
+      asinh: '\\operatorname{asinh}',
+      acosh: '\\operatorname{acosh}',
+      atanh: '\\operatorname{atanh}',
+      log10: '\\operatorname{log10}',
+      log2: '\\operatorname{log2}',
+    }
     field.current = el
     if (autoFocus) requestAnimationFrame(() => el.focus())
     return () => {

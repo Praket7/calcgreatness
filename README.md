@@ -1,53 +1,58 @@
 # CalcGreatness
 
-[Open the calculator](https://calcgreatness.vercel.app) · [Tool guide](docs/tools.md) · [Scientific lab](docs/science.md)
+[Open CalcGreatness](https://calcgreatness.vercel.app) · [Tool guide](docs/tools.md) · [Scientific lab](docs/science.md)
 
-Plot an equation, change a parameter and see what moves. CalcGreatness keeps the graph and expression list side by side, with a notebook for longer calculations and dedicated tools for numerical experiments. It runs in your browser without an account.
+CalcGreatness is a browser-based graphing calculator and scientific workspace. Enter an equation in the expression panel and the graph updates as you type. You can adjust a parameter with a slider, inspect a point on a curve or keep related calculations in a notebook. The calculator runs without an account.
 
-![Two editable expressions beside a blue sine wave and an orange parabola](docs/images/graph.png)
+![A blue sine curve and an orange parabola beside their editable expressions](docs/images/graph.png)
 
-## Try it
+## Entering an expression
 
-1. Add `a = 2`, then enter `y = a*sin(x)` in another row. Move the slider for `a` and compare the curve with the original sine wave.
-2. Click a curve to inspect a point. Drag the graph to pan, scroll to zoom or press **Home** with the graph focused to reset the view.
-3. Press **⌘ K** or **Ctrl K** and search for **Graph analysis** to explore roots and intersections. **Escape** closes a tool or returns to the graph.
+Type `y=sin(pi/4)` to enter a constant function, or try `y=sin(x)` to draw a wave. The editor formats fractions, roots and common function names as you type. Use the arrow keys to move between parts of an expression.
 
-| [3D surfaces](docs/tools.md) | [Complex maps](docs/science.md) |
+| Type | Result |
 | --- | --- |
-| ![A shaded mesh of the sine of distance from the origin](docs/images/surface.png) | ![A square grid mapped through the complex function z squared](docs/images/conformal.png) |
-| Drag to rotate the surface and inspect the mesh from below. | Follow the two families of grid lines as they curve around the origin. |
+| `sqrt(x)`, `cbrt(x)` | Square and cube roots |
+| `sin(x)`, `cos(x)`, `tan(x)` | Trigonometric functions |
+| `asin(x)`, `acos(x)`, `atan(x)` | Inverse trigonometric functions |
+| `abs(x)`, `floor(x)`, `ceil(x)` | Absolute value and rounding |
+| `ln(x)`, `log(x)`, `exp(x)` | Natural logarithm and exponential |
+| `pi`, `theta` | Mathematical symbols |
+| `x^2`, `x_1` | Superscript and subscript notation |
+| `x<=2`, `x!=0` | Comparison signs |
 
-## What you can do
+Type a numerator followed by `/` or `\` to enter a fraction. Paste plain text such as `sin(pi/4)` or paste LaTeX directly. Some symbols are available for display and notebook entry only. The graph requires a supported expression in its variables.
 
-- **Graphing** supports explicit, implicit, polar and parametric curves, inequalities, points, tables and sliders.
-- **Calculus and algebra** include symbolic tools for supported expressions, numerical integration, equation solvers, matrix operations and exact rational arithmetic.
-- **Data analysis** covers curve fitting, probability distributions, statistical inference, time series and seeded experiments.
-- **Scientific lab** contains [20 worked examples](docs/science.md), from integer partitions to oriented flux and adaptive differential equations.
+## Explore the workspace
 
-The [tool guide](docs/tools.md) includes the phone layout and search terms for the more specialized panels.
+- **Graphing** supports explicit and implicit equations, inequalities, parametric and polar curves, tables and sliders. Drag to pan and scroll to zoom.
+- **3D surfaces** show a sampled mesh of a function of two variables. Rotate the view to inspect its shape.
+- **Calculus and algebra** include differentiation, numerical integration, root finding, matrix operations and rational arithmetic.
+- **Data tools** cover curve fitting, statistical inference, time series and reproducible simulations.
+- **Scientific lab** includes 20 examples spanning integer arithmetic, special functions, vector fields, integrals and differential equations.
 
-## Entering math
+Press **⌘ K** or **Ctrl K** to search for a tool. The [tool guide](docs/tools.md) lists search terms and the [scientific lab notes](docs/science.md) describe the methods and their limits.
 
-Type `sin(pi/4)` to display an editable stacked fraction. The slash and the backslash both create fractions in the math editor. Type a numerator, press either key, then enter the denominator. Use the right arrow to leave the fraction. Pasting plain expressions such as `y=sin(pi/4)` also formats them.
+| 3D surface | Complex map |
+| --- | --- |
+| ![A shaded surface mesh](docs/images/surface.png) | ![A square grid mapped by z squared](docs/images/conformal.png) |
 
-LaTeX can be pasted directly into the editor. Other tool panels use plain text inputs.
+## Saving and accuracy
 
-## Saving your work
+Graphs autosave in the current browser. **Save** creates a named copy, and the export control writes a file you can move to another device. A share link contains the graph data, so anyone with the link can read it. Separate tools may store their own inputs locally.
 
-**Save** keeps a named graph in this browser. Export a file before clearing site data or moving to another device. A share link embeds the graph in the URL. Anyone with that link can read it. Separate scientific tools can keep their own local inputs, which a graph link does not include.
+Plots use finite samples and numerical solvers use bounded intervals or tolerances. Narrow features and closely spaced roots can be missed. Compare results with a known value or refine the resolution when accuracy matters.
 
-Sampling can miss narrow features, singularities and closely spaced roots. A numerical answer depends on the interval, resolution and tolerance you choose. Check the assumptions in the [scientific lab notes](docs/science.md) before using a result.
+## Run locally
 
-## Local development
-
-Tested with Node.js 24 and npm. From the project root, run
+Use Node.js 24 and npm.
 
 ```sh
 npm ci
 npm run dev
 ```
 
-Open the address printed by Vite. To run the checks and build the static site, use
+Open the address printed by Vite. To run checks and build the production site, use
 
 ```sh
 npm test
@@ -57,8 +62,6 @@ npm run build
 npm run preview
 ```
 
-Set `PW_BIN` to an installed Chromium executable to use it in place of Playwright’s download. The production output goes to `dist/`.
+Set `PW_BIN` to the path of an installed Chromium executable if you prefer to use it for browser tests.
 
-## Credits
-
-Built with React, TypeScript and Vite. MathLive renders editable math, math.js evaluates supported expressions and Lucide supplies the icons. [MIT license](LICENSE).
+The app uses React, TypeScript, Vite, MathLive, math.js and Lucide. The project is available under the [MIT license](LICENSE).

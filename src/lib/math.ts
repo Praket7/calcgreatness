@@ -89,6 +89,20 @@ export function normalize(input: string): string {
     .replace(/∞/g, 'Infinity')
     .replace(/\boo\b/g, 'Infinity')
     .replace(/\*\*/g, '^')
+    .replace(/\broot\(3\)\s*\(/g, 'cbrt(')
+    .replace(
+      /\b(a b s|l n|l o g|f l o o r|c e i l|r o u n d|s i g n)\s*\(/g,
+      (_, name: string) => name.replace(/ /g, '') + '(',
+    )
+    .replace(/\bln\s*\(/g, 'log(')
+    .replace(/\barcsin\s*\(/g, 'asin(')
+    .replace(/\barccos\s*\(/g, 'acos(')
+    .replace(/\barctan\s*\(/g, 'atan(')
+    .replace(
+      /\b(a s i n h|a c o s h|a t a n h|l o g\s*1\s*0|l o g\s*2)\s*\(/g,
+      (_, name: string) => name.replace(/ /g, '') + '(',
+    )
+    .replace(/≠/g, '!=')
 }
 export function compileExpression(
   input: string,

@@ -1,5 +1,6 @@
 import {
   angleScope,
+  normalize,
   compileExpression,
   formatValue,
   isConstantName,
@@ -123,7 +124,7 @@ export function compileRows(rows: Row[], settings: GraphSettings): PlotProgram {
     }
     if (row.kind !== 'expression' || !row.expr.trim()) continue
     try {
-      const [source, restriction] = separateRestriction(row.expr.trim())
+      const [source, restriction] = separateRestriction(normalize(row.expr))
       const unsupported = source.match(/==|&&|\|\|/)
       if (unsupported)
         throw new Error(

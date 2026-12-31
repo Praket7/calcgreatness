@@ -188,3 +188,19 @@ describe('plain math formatting', () => {
     expect(formatPastedMath('(')).toBeNull()
   })
 })
+
+describe('formatted math shortcuts', () => {
+  it.each([
+    ['root(3)((8))', 2],
+    ['a b s (-3)', 3],
+    ['l n (e)', 1],
+    ['l o g (1)', 0],
+    ['f l o o r (2.8)', 2],
+    ['c e i l (2.1)', 3],
+    ['arcsin(1)', Math.PI / 2],
+    ['a s i n h (0)', 0],
+    ['l o g 1 0 (100)', 2],
+  ])('evaluates %s', (source, expected) => {
+    expect(compileExpression(source)()).toBeCloseTo(expected, 10)
+  })
+})

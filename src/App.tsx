@@ -289,7 +289,12 @@ const KEY_GROUPS: Record<string, [string, string][]> = {
     ['log', '\\log\\left(#0\\right)'],
     ['exp', 'e^{#0}'],
     ['√', '\\sqrt{#0}'],
-    ['abs', '\\left|#0\\right|'],
+    ['∛', '\\sqrt[3]{#0}'],
+    ['log₁₀', '\\operatorname{log10}\\left(#0\\right)'],
+    ['log₂', '\\operatorname{log2}\\left(#0\\right)'],
+    ['ceil', '\\operatorname{ceil}\\left(#0\\right)'],
+    ['round', '\\operatorname{round}\\left(#0\\right)'],
+    ['abs', '\\operatorname{abs}\\left(#0\\right)'],
     ['floor', '\\operatorname{floor}\\left(#0\\right)'],
   ],
   Symbols: [
