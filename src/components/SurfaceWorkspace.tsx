@@ -1,3 +1,5 @@
+import { usePlotWheel } from '../lib/usePlotWheel'
+import { FormattedInput } from './FormattedInput'
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { Home, Minus, Plus, RotateCcw } from 'lucide-react'
 import {
@@ -120,6 +122,7 @@ export function SurfaceWorkspace() {
     setSaved((current) => ({ ...current, camera: update(current.camera) }))
   const zoomBy = (factor: number) =>
     setCamera((c) => ({ ...c, zoom: Math.max(0.25, Math.min(4, c.zoom * factor)) }))
+  usePlotWheel(canvas, (factor) => zoomBy(factor))
   return (
     <section className="surface-workspace" aria-label="3D surface graph workspace">
       <aside className="surface-panel">
@@ -132,7 +135,7 @@ export function SurfaceWorkspace() {
         </div>
         <label className="surface-expression">
           Surface expression
-          <input
+          <FormattedInput
             value={expression}
             onChange={(e) => setExpression(e.target.value)}
             spellCheck={false}
@@ -207,10 +210,6 @@ export function SurfaceWorkspace() {
           }}
           onPointerCancel={() => {
             drag.current = null
-          }}
-          onWheel={(e) => {
-            e.preventDefault()
-            zoomBy(Math.exp(-e.deltaY * 0.001))
           }}
           onKeyDown={(e) => {
             if (e.key === 'Home') setCamera(() => ({ yaw: -0.62, pitch: 0.86, zoom: 1 }))

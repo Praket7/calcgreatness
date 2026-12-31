@@ -1,3 +1,4 @@
+import { FormattedInput } from './FormattedInput'
 import { useMemo } from 'react'
 import { ArrowRightLeft, Ruler } from 'lucide-react'
 import { calculateWithUnits, COMMON_UNITS } from '../lib/units'
@@ -34,7 +35,7 @@ export function UnitsWorkspace() {
         <label className="units-control" htmlFor="unit-expression">
           Expression
         </label>
-        <input
+        <FormattedInput
           id="unit-expression"
           className="units-expression"
           value={expression}

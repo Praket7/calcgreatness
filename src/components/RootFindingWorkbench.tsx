@@ -1,3 +1,4 @@
+import { FormattedInput } from './FormattedInput'
 import { useState } from 'react'
 import { Activity, Calculator } from 'lucide-react'
 import { findRoot, type RootMethod, type RootResult } from '../lib/rootFinding'
@@ -335,7 +336,7 @@ function IntervalAnalysis() {
       </p>
       <label className="root-expression">
         Function f(x)
-        <input
+        <FormattedInput
           aria-label="Interval function f(x)"
           value={expression}
           onChange={(e) => setExpression(e.target.value)}

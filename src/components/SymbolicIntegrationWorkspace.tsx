@@ -1,3 +1,4 @@
+import { FormattedInput } from './FormattedInput'
 import { useMemo, useState } from 'react'
 import { integrateSymbolically } from '../lib/symbolicIntegration'
 
@@ -25,7 +26,7 @@ export function SymbolicIntegrationWorkspace() {
       <div className="symbolic-integral-layout">
         <div className="symbolic-integral-controls">
           <label htmlFor="integral-expression">Expression in x</label>
-          <input
+          <FormattedInput
             id="integral-expression"
             value={expression}
             onChange={(event) => setExpression(event.target.value)}

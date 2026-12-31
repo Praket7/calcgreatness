@@ -1,4 +1,5 @@
-import { useMemo, useState, type PointerEvent } from 'react'
+import { usePlotWheel } from '../lib/usePlotWheel'
+import { useMemo, useRef, useState, type PointerEvent } from 'react'
 import { useSpecializedState } from '../lib/specializedWorkspace'
 import {
   convexHull,
@@ -435,6 +436,23 @@ const constraintNames: Record<ConstraintKind, string> = {
 }
 
 function ConstraintConstruction({ onSwitch }: { onSwitch: () => void }) {
+  const plane = useRef<SVGSVGElement>(null)
+  const [view, setView] = useState({ x: 0, y: 0, zoom: 1 })
+  const pan = useRef<{ x: number; y: number; vx: number; vy: number } | null>(null)
+  const localPoint = (x: number, y: number) => {
+    const matrix = plane.current?.getScreenCTM()
+    return matrix ? new DOMPoint(x, y).matrixTransform(matrix.inverse()) : new DOMPoint(300, 240)
+  }
+  const zoomAt = (factor: number, x = 300, y = 240) =>
+    setView((v) => {
+      const zoom = Math.max(0.25, Math.min(8, v.zoom * factor))
+      const ratio = zoom / v.zoom
+      return { zoom, x: x - 300 - (x - 300 - v.x) * ratio, y: y - 240 - (y - 240 - v.y) * ratio }
+    })
+  usePlotWheel(plane, (factor, event) => {
+    const p = localPoint(event.clientX, event.clientY)
+    zoomAt(factor, p.x, p.y)
+  })
   const [entities, setEntities] = useState<Entity[]>(initialEntities)
   const [constraints, setConstraints] = useState<Constraint[]>([])
   const [kind, setKind] = useState<ConstraintKind>('distance')
@@ -721,80 +739,121 @@ function ConstraintConstruction({ onSwitch }: { onSwitch: () => void }) {
             Solve construction
           </button>
         </div>
-        <svg
-          viewBox="0 0 600 480"
-          role="img"
-          aria-label="Construction plane showing current points, lines, circles and solved constraints"
-        >
-          <rect width="600" height="480" fill="#fff" />
-          {Array.from({ length: 21 }, (_, i) => (
-            <g key={i}>
-              <line
-                x1={i * 30}
-                y1="0"
-                x2={i * 30}
-                y2="480"
-                stroke={i === 10 ? '#c8ceda' : '#edf0f5'}
-                strokeWidth={i === 10 ? 1.5 : 1}
-              />
-              <line
-                x1="0"
-                y1={i * 24}
-                x2="600"
-                y2={i * 24}
-                stroke={i === 10 ? '#c8ceda' : '#edf0f5'}
-                strokeWidth={i === 10 ? 1.5 : 1}
-              />
+        <div className="construction-viewport">
+          <svg
+            ref={plane}
+            viewBox="0 0 600 480"
+            role="application"
+            tabIndex={0}
+            aria-label="Construction plane. Scroll to zoom, drag to pan, or use plus and minus."
+            onPointerDown={(e) => {
+              const p = localPoint(e.clientX, e.clientY)
+              pan.current = { x: p.x, y: p.y, vx: view.x, vy: view.y }
+              e.currentTarget.setPointerCapture(e.pointerId)
+            }}
+            onPointerMove={(e) => {
+              if (!pan.current) return
+              const p = localPoint(e.clientX, e.clientY),
+                d = pan.current
+              setView((v) => ({ ...v, x: d.vx + p.x - d.x, y: d.vy + p.y - d.y }))
+            }}
+            onPointerUp={() => {
+              pan.current = null
+            }}
+            onPointerCancel={() => {
+              pan.current = null
+            }}
+            onKeyDown={(e) => {
+              if (['+', '=', '-', 'Home', 'ArrowLeft', 'ArrowRight', 'ArrowUp', 'ArrowDown'].includes(e.key))
+                e.preventDefault()
+              if (e.key === '+' || e.key === '=') zoomAt(1.2)
+              if (e.key === '-') zoomAt(1 / 1.2)
+              if (e.key === 'Home') setView({ x: 0, y: 0, zoom: 1 })
+              const delta = (
+                { ArrowLeft: [30, 0], ArrowRight: [-30, 0], ArrowUp: [0, 30], ArrowDown: [0, -30] } as Record<
+                  string,
+                  number[]
+                >
+              )[e.key]
+              if (delta) setView((v) => ({ ...v, x: v.x + delta[0], y: v.y + delta[1] }))
+            }}
+          >
+            <defs>
+              <pattern id="construction-grid" width="30" height="30" patternUnits="userSpaceOnUse">
+                <path d="M 30 0 L 0 0 0 30" fill="none" stroke="#e5e9f0" strokeWidth="1" />
+              </pattern>
+            </defs>
+            <rect width="600" height="480" fill="#fff" />
+            <g
+              transform={`translate(${300 + view.x} ${240 + view.y}) scale(${view.zoom}) translate(-300 -240)`}
+            >
+              <rect x="-100000" y="-100000" width="200000" height="200000" fill="url(#construction-grid)" />
+              <path d="M 300 -100000 V 100000 M -100000 240 H 100000" stroke="#c8ceda" strokeWidth="1.5" />
+              {entities.map((e) =>
+                e.kind === 'point' ? (
+                  <g key={e.id}>
+                    <circle
+                      cx={(e.x + 10) * 30}
+                      cy={240 - e.y * 30}
+                      r="5"
+                      fill="#fff"
+                      stroke="#6254db"
+                      strokeWidth="3"
+                    />
+                    <text x={(e.x + 10) * 30 + 8} y={240 - e.y * 30 - 8} fontSize="12" fill="#454e62">
+                      {label(e)}
+                    </text>
+                  </g>
+                ) : e.kind === 'line' ? (
+                  <g key={e.id}>
+                    <line
+                      x1={(e.x1 + 10) * 30}
+                      y1={240 - e.y1 * 30}
+                      x2={(e.x2 + 10) * 30}
+                      y2={240 - e.y2 * 30}
+                      stroke="#287b72"
+                      strokeWidth="3"
+                    />
+                    <text x={(e.x1 + 10) * 30 + 5} y={240 - e.y1 * 30 - 8} fontSize="12" fill="#454e62">
+                      {label(e)}
+                    </text>
+                  </g>
+                ) : (
+                  <g key={e.id}>
+                    <circle
+                      cx={(e.x + 10) * 30}
+                      cy={240 - e.y * 30}
+                      r={e.radius * 30}
+                      fill="#d17d39"
+                      fillOpacity=".08"
+                      stroke="#d17d39"
+                      strokeWidth="2.5"
+                    />
+                    <circle cx={(e.x + 10) * 30} cy={240 - e.y * 30} r="3" fill="#d17d39" />
+                    <text x={(e.x + 10) * 30 + 8} y={240 - e.y * 30 - 8} fontSize="12" fill="#454e62">
+                      {label(e)}
+                    </text>
+                  </g>
+                ),
+              )}
             </g>
-          ))}
-          {entities.map((e) =>
-            e.kind === 'point' ? (
-              <g key={e.id}>
-                <circle
-                  cx={(e.x + 10) * 30}
-                  cy={(10 - e.y) * 24}
-                  r="5"
-                  fill="#fff"
-                  stroke="#6254db"
-                  strokeWidth="3"
-                />
-                <text x={(e.x + 10) * 30 + 8} y={(10 - e.y) * 24 - 8} fontSize="12" fill="#454e62">
-                  {label(e)}
-                </text>
-              </g>
-            ) : e.kind === 'line' ? (
-              <g key={e.id}>
-                <line
-                  x1={(e.x1 + 10) * 30}
-                  y1={(10 - e.y1) * 24}
-                  x2={(e.x2 + 10) * 30}
-                  y2={(10 - e.y2) * 24}
-                  stroke="#287b72"
-                  strokeWidth="3"
-                />
-                <text x={(e.x1 + 10) * 30 + 5} y={(10 - e.y1) * 24 - 8} fontSize="12" fill="#454e62">
-                  {label(e)}
-                </text>
-              </g>
-            ) : (
-              <g key={e.id}>
-                <circle
-                  cx={(e.x + 10) * 30}
-                  cy={(10 - e.y) * 24}
-                  r={e.radius * 24}
-                  fill="#d17d39"
-                  fillOpacity=".08"
-                  stroke="#d17d39"
-                  strokeWidth="2.5"
-                />
-                <circle cx={(e.x + 10) * 30} cy={(10 - e.y) * 24} r="3" fill="#d17d39" />
-                <text x={(e.x + 10) * 30 + 8} y={(10 - e.y) * 24 - 8} fontSize="12" fill="#454e62">
-                  {label(e)}
-                </text>
-              </g>
-            ),
-          )}
-        </svg>
+          </svg>
+          <div className="construction-zoom">
+            <button aria-label="Zoom in" title="Zoom in" onClick={() => zoomAt(1.2)}>
+              +
+            </button>
+            <button aria-label="Zoom out" title="Zoom out" onClick={() => zoomAt(1 / 1.2)}>
+              −
+            </button>
+            <button
+              aria-label="Reset view"
+              title="Reset view"
+              onClick={() => setView({ x: 0, y: 0, zoom: 1 })}
+            >
+              ↺
+            </button>
+          </div>
+        </div>
         {solution && (
           <section className={`constraint-status ${solution.status}`} aria-live="polite">
             <div>

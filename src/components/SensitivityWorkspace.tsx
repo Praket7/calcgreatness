@@ -1,3 +1,4 @@
+import { FormattedInput } from './FormattedInput'
 import { useMemo, useState } from 'react'
 import { Plus, Trash2 } from 'lucide-react'
 import { analyzeODESensitivity, analyzeSensitivity, type SensitivityParameter } from '../lib/sensitivity'
@@ -134,7 +135,7 @@ export function SensitivityWorkspace({ onClose }: { onClose: () => void }) {
             </p>
             <label className="sensitivity-expression">
               Derivative f(t, y, p)
-              <input
+              <FormattedInput
                 aria-label="Derivative f(t, y, p)"
                 value={ode.expression}
                 onChange={(event) => setOde((current) => ({ ...current, expression: event.target.value }))}
@@ -265,7 +266,7 @@ export function SensitivityWorkspace({ onClose }: { onClose: () => void }) {
             </p>
             <label className="sensitivity-expression">
               Output expression
-              <input
+              <FormattedInput
                 aria-label="Output expression"
                 value={expression}
                 onChange={(event) => setExpression(event.target.value)}

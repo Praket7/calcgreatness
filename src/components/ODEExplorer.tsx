@@ -1,3 +1,4 @@
+import { FormattedInput } from './FormattedInput'
 import { useState } from 'react'
 import { Calculator } from 'lucide-react'
 import { formatValue } from '../lib/math'
@@ -221,7 +222,7 @@ export function ODEExplorer({ onClose }: { onClose: () => void }) {
             </p>
             <label className="ode-expression">
               Derivative <span>f(t, y)</span>
-              <input
+              <FormattedInput
                 aria-label="Derivative f(t, y)"
                 value={form.expression}
                 onChange={(e) => update('expression', e.target.value)}

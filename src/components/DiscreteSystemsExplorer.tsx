@@ -1,3 +1,4 @@
+import { FormattedInput } from './FormattedInput'
 import { useMemo, useState } from 'react'
 import { Activity, Calculator, GitBranch } from 'lucide-react'
 import {
@@ -221,7 +222,7 @@ export function DiscreteSystemsExplorer({ onClose }: { onClose: () => void }) {
         </p>
         <label className="discrete-expression">
           Recurrence{' '}
-          <input
+          <FormattedInput
             aria-label="Recurrence f(x, r)"
             value={form.expression}
             onChange={(event) => update('expression', event.target.value)}

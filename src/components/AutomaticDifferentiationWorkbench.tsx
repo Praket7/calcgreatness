@@ -1,3 +1,4 @@
+import { FormattedInput } from './FormattedInput'
 import { useMemo, useState } from 'react'
 import { differentiateExpression } from '../lib/automaticDifferentiation'
 
@@ -36,7 +37,7 @@ export function AutomaticDifferentiationWorkbench() {
         >
           <label>
             Function f(x)
-            <input
+            <FormattedInput
               value={expression}
               onChange={(event) => setExpression(event.target.value)}
               spellCheck={false}

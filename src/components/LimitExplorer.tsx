@@ -1,3 +1,4 @@
+import { FormattedInput, FormattedMath } from './FormattedInput'
 import { useMemo, useState } from 'react'
 import { exploreLimit } from '../lib/limits'
 
@@ -29,16 +30,14 @@ export function LimitExplorer() {
     <section className="limit-explorer" aria-labelledby="limit-title">
       <header className="limit-heading">
         <div>
-          <p className="eyebrow">ONE-SIDED LIMITS</p>
-          <h1 id="limit-title">Limit explorer</h1>
-          <p>Compare what a function approaches from either side of a point.</p>
+          <h1 id="limit-title">One-sided limits</h1>
         </div>
       </header>
       <div className="limit-layout">
         <form className="limit-controls" onSubmit={(event) => event.preventDefault()}>
           <label>
             Function f(x)
-            <input
+            <FormattedInput
               value={expression}
               onChange={(event) => setExpression(event.target.value)}
               spellCheck={false}
@@ -46,9 +45,9 @@ export function LimitExplorer() {
               aria-describedby="limit-expression-help"
             />
           </label>
-          <p className="limit-help" id="limit-expression-help">
-            Use x, arithmetic, powers, and elementary functions such as sin(x), exp(x), or sqrt(x).
-          </p>
+          <span className="sr-only" id="limit-expression-help">
+            Enter a function of x.
+          </span>
           <label>
             Approach point x ={' '}
             <input
@@ -84,9 +83,9 @@ export function LimitExplorer() {
               <div className="limit-result-heading">
                 <div>
                   <h2>As x approaches {value.point}</h2>
-                  <p>
-                    <code>f(x) = {value.expression}</code>
-                  </p>
+                  <div className="limit-formula">
+                    <FormattedMath value={`f(x) = ${value.expression}`} />
+                  </div>
                 </div>
                 <span
                   className={
@@ -125,12 +124,14 @@ export function LimitExplorer() {
                 </article>
               </div>
               <section className="limit-reasoning" aria-labelledby="limit-reason-title">
-                <h3 id="limit-reason-title">How this was determined</h3>
-                <ol>
-                  {value.reasoning.map((line, index) => (
-                    <li key={index}>{line}</li>
-                  ))}
-                </ol>
+                <details>
+                  <summary id="limit-reason-title">Calculation details</summary>
+                  <ol>
+                    {value.reasoning.map((line, index) => (
+                      <li key={index}>{line}</li>
+                    ))}
+                  </ol>
+                </details>
               </section>
             </>
           ) : (
@@ -141,11 +142,13 @@ export function LimitExplorer() {
           )}
         </div>
       </div>
-      <p className="limit-caveat">
-        Numerical checks can miss narrow behavior and do not prove a limit exists. Exact classifications cover
-        rational expressions that parse into supported polynomial arithmetic; other elementary expressions use
-        finite floating-point samples.
-      </p>
+      <details className="limit-caveat">
+        <summary>Accuracy notes</summary>
+        <p>
+          Supported rational functions use symbolic analysis. Other functions use numerical samples, which
+          cannot prove a limit exists.
+        </p>
+      </details>
     </section>
   )
 }

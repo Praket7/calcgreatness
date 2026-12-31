@@ -1,3 +1,5 @@
+import { usePlotWheel } from '../lib/usePlotWheel'
+import { FormattedInput } from './FormattedInput'
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { Home, Minus, Plus } from 'lucide-react'
 import { evaluateCalculus } from '../lib/calculus'
@@ -32,6 +34,8 @@ export function CalculusWorkspace() {
     'gradient' | 'quadrature' | 'tensor' | 'series' | 'limits' | 'region' | 'integrate' | 'autodiff'
   >('gradient')
   const canvas = useRef<HTMLCanvasElement>(null)
+  const [orbit, setOrbit] = useState({ yaw: -0.62, pitch: 0.86 })
+  const drag = useRef<{ x: number; y: number; yaw: number; pitch: number } | null>(null)
   const [saved, setSaved] = useSpecializedState('calculus')
   const { expression, point, direction, step, zoom } = saved
   const setExpression = (expression: string) => setSaved((current) => ({ ...current, expression }))
@@ -51,6 +55,11 @@ export function CalculusWorkspace() {
       ...current,
       zoom: typeof update === 'function' ? update(current.zoom) : update,
     }))
+  usePlotWheel(
+    canvas,
+    (factor) => setZoom((z) => Math.max(0.5, Math.min(3, z * factor))),
+    tool === 'gradient',
+  )
   const [size, setSize] = useState({ width: 800, height: 600 })
   const [error, setError] = useState('')
   const result = useMemo(() => {
@@ -69,13 +78,13 @@ export function CalculusWorkspace() {
   }, [expression])
 
   useEffect(() => {
-    if (!canvas.current) return
+    if (!canvas.current || tool !== 'gradient') return
     const observer = new ResizeObserver(([entry]) =>
       setSize({ width: entry.contentRect.width, height: entry.contentRect.height }),
     )
     observer.observe(canvas.current)
     return () => observer.disconnect()
-  }, [])
+  }, [tool])
 
   useEffect(() => {
     const el = canvas.current,
@@ -99,8 +108,8 @@ export function CalculusWorkspace() {
         { x: (x - point.x) / span, y: (y - point.y) / span, z: (z - result.value!.value) / zScale },
         size.width,
         size.height,
-        -0.62,
-        0.86,
+        orbit.yaw,
+        orbit.pitch,
         0.93,
       )
     const grid = sampleSurface(surface, domain, size.width < 520 ? 16 : 24)
@@ -168,7 +177,7 @@ export function CalculusWorkspace() {
     ctx.fillText('∇f', gradientEnd.x + 5, gradientEnd.y - 5)
     ctx.fillStyle = '#167d71'
     ctx.fillText('u', directionEnd.x + 5, directionEnd.y - 5)
-  }, [expression, point, direction, step, zoom, size, result, surface])
+  }, [expression, point, direction, step, zoom, size, result, surface, orbit])
 
   const setCoordinate = (key: keyof typeof point, value: string) =>
     setPoint((p) => ({ ...p, [key]: value === '' ? NaN : Number(value) }))
@@ -268,7 +277,11 @@ export function CalculusWorkspace() {
             </div>
             <label className="calculus-control">
               Function f(x, y)
-              <input value={expression} onChange={(e) => setExpression(e.target.value)} spellCheck={false} />
+              <FormattedInput
+                value={expression}
+                onChange={(e) => setExpression(e.target.value)}
+                spellCheck={false}
+              />
             </label>
             <div className="calculus-group">
               <strong>Point</strong>
@@ -368,6 +381,45 @@ export function CalculusWorkspace() {
             <canvas
               ref={canvas}
               className="calculus-canvas"
+              role="application"
+              tabIndex={0}
+              onPointerDown={(e) => {
+                e.currentTarget.setPointerCapture(e.pointerId)
+                drag.current = { x: e.clientX, y: e.clientY, ...orbit }
+              }}
+              onPointerMove={(e) => {
+                const d = drag.current
+                if (d)
+                  setOrbit({
+                    yaw: d.yaw + (e.clientX - d.x) * 0.008,
+                    pitch: Math.max(0.12, Math.min(1.48, d.pitch + (e.clientY - d.y) * 0.008)),
+                  })
+              }}
+              onPointerUp={() => {
+                drag.current = null
+              }}
+              onPointerCancel={() => {
+                drag.current = null
+              }}
+              onKeyDown={(e) => {
+                if (
+                  ['+', '=', '-', 'Home', 'ArrowLeft', 'ArrowRight', 'ArrowUp', 'ArrowDown'].includes(e.key)
+                )
+                  e.preventDefault()
+                if (e.key === '+' || e.key === '=') setZoom((z) => Math.min(3, z * 1.2))
+                if (e.key === '-') setZoom((z) => Math.max(0.5, z / 1.2))
+                if (e.key === 'Home') {
+                  setZoom(1)
+                  setOrbit({ yaw: -0.62, pitch: 0.86 })
+                }
+                if (e.key === 'ArrowLeft' || e.key === 'ArrowRight')
+                  setOrbit((o) => ({ ...o, yaw: o.yaw + (e.key === 'ArrowLeft' ? -0.1 : 0.1) }))
+                if (e.key === 'ArrowUp' || e.key === 'ArrowDown')
+                  setOrbit((o) => ({
+                    ...o,
+                    pitch: Math.max(0.12, Math.min(1.48, o.pitch + (e.key === 'ArrowUp' ? -0.1 : 0.1))),
+                  }))
+              }}
               aria-label={`Interactive surface plot of ${expression}, tangent plane at ${pretty(point.x)}, ${pretty(point.y)}. Gradient arrow and direction arrow shown.`}
             />
             <div className="surface-tools">
@@ -379,7 +431,13 @@ export function CalculusWorkspace() {
                   <Minus size={20} />
                 </button>
               </div>
-              <button aria-label="Reset zoom" onClick={() => setZoom(1)}>
+              <button
+                aria-label="Reset view"
+                onClick={() => {
+                  setZoom(1)
+                  setOrbit({ yaw: -0.62, pitch: 0.86 })
+                }}
+              >
                 <Home size={19} />
               </button>
             </div>

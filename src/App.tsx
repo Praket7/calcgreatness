@@ -1200,6 +1200,15 @@ function App() {
                         <Plus size={16} /> Add an expression
                       </button>
                     )}
+                    {!!workspace.rows.length && (
+                      <button
+                        className="add-expression-space"
+                        aria-label="Add expression below"
+                        onClick={() => addRow('expression')}
+                      >
+                        <span>Click to add an expression</span>
+                      </button>
+                    )}
                   </div>
                   <div className="panel-bottom">
                     <button

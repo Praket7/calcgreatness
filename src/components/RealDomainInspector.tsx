@@ -1,3 +1,4 @@
+import { FormattedInput } from './FormattedInput'
 import { useMemo, useState } from 'react'
 import { analyzeRealDomain } from '../lib/realDomain'
 import { Modal } from './Modal'
@@ -69,7 +70,7 @@ export function RealDomainInspector({ onClose }: { onClose: () => void }) {
           </label>
           <label className="rd-expression">
             Function f(x)
-            <input
+            <FormattedInput
               value={expression}
               maxLength={180}
               spellCheck={false}

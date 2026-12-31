@@ -1,3 +1,4 @@
+import { FormattedInput } from './FormattedInput'
 import { useMemo, useState } from 'react'
 import { Play, RotateCcw } from 'lucide-react'
 import {
@@ -205,7 +206,7 @@ export function MultivariableOptimization() {
           </label>
           <label className="opt-control">
             Objective f(x, y)
-            <input
+            <FormattedInput
               spellCheck={false}
               value={expression}
               onChange={(event) => {

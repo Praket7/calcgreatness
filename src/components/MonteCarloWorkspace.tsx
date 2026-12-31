@@ -1,3 +1,4 @@
+import { FormattedInput } from './FormattedInput'
 import { useMemo, useState, type FormEvent } from 'react'
 import { runMonteCarlo, type MonteCarloConfig, type MonteCarloResult } from '../lib/monteCarlo'
 
@@ -141,7 +142,7 @@ export function MonteCarloWorkspace() {
             <>
               <label>
                 Function f(x)
-                <input
+                <FormattedInput
                   aria-describedby="mc-expression-help"
                   value={config.expression}
                   onChange={(event) => update('expression', event.target.value)}

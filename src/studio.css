@@ -484,3 +484,84 @@ math-field::part(menu-toggle) {
     animation: none;
   }
 }
+
+/* Keep solver input values in plain text while showing typeset math at rest. */
+.formatted-input {
+  position: relative;
+  display: block;
+  width: 100%;
+  min-width: 0;
+}
+.formatted-input > input { width: 100%; }
+.formatted-math {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  padding: 0 12px;
+  overflow: hidden;
+  pointer-events: none;
+  color: #24344d;
+  font-size: 19px;
+}
+.formatted-input.has-math:not(.is-editing) > input { color: transparent; }
+.formatted-input.is-editing .formatted-math {
+  position: static;
+  padding: 5px 4px 0;
+  font-size: 18px;
+}
+.formatted-input math-span { white-space: nowrap; }
+
+.studio-main .expression-list {
+  display: flex;
+  flex-direction: column;
+}
+.studio-main .expression-list > :not(.add-expression-space) { flex-shrink: 0; }
+.add-expression-space {
+  flex: 1 0 64px;
+  display: flex;
+  align-items: flex-start;
+  width: 100%;
+  padding: 12px 18px;
+  border: 0;
+  background: transparent;
+  color: #8390a2;
+  cursor: text;
+  text-align: left;
+}
+.add-expression-space span { opacity: 0; font-size: 12px; transition: opacity .15s; }
+.add-expression-space:hover span, .add-expression-space:focus-visible span { opacity: 1; }
+.calculus-canvas { cursor: grab; touch-action: none; }
+.calculus-canvas:active { cursor: grabbing; }
+.construction-viewport { position: relative; flex: 1; min-height: 0; display: flex; }
+.construction-viewport svg { cursor: grab; }
+.construction-viewport svg:active { cursor: grabbing; }
+.construction-zoom {
+  position: absolute;
+  right: 12px;
+  top: 12px;
+  display: grid;
+  gap: 4px;
+}
+.construction-zoom button {
+  width: 34px;
+  height: 34px;
+  border: 1px solid #dce2eb;
+  border-radius: 8px;
+  background: #fff;
+  color: #354057;
+  font-size: 19px;
+  cursor: pointer;
+  box-shadow: 0 1px 4px #23354c12;
+}
+.construction-zoom button:hover { background: #f0f4fa; }
+.limit-heading h1 { margin: 0; }
+.limit-explorer { gap: 12px; }
+.limit-formula { margin-top: 6px; font-size: 19px; }
+.limit-reasoning summary, .limit-caveat summary { cursor: pointer; color: #58677e; font-size: 12px; font-weight: 600; }
+.limit-reasoning ol { margin-top: 10px; }
+.limit-caveat p { max-width: 65ch; }
+.sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border: 0; }
+.formatted-input.has-fraction > input { min-height: 60px; }
+.formatted-input.has-fraction:not(.is-editing) .formatted-math { overflow: visible; }
+.formatted-input.is-editing.has-fraction .formatted-math { padding: 8px 4px 3px; }

@@ -1,3 +1,4 @@
+import { FormattedInput } from './FormattedInput'
 import { useMemo, useState } from 'react'
 import { compareQuadrature } from '../lib/quadrature'
 
@@ -37,7 +38,7 @@ export function QuadratureWorkspace() {
       <div className="quadrature-controls">
         <label className="calculus-control quadrature-function">
           Function f(x)
-          <input
+          <FormattedInput
             aria-label="Function f of x"
             value={expression}
             onChange={(event) => setExpression(event.target.value)}
@@ -46,7 +47,7 @@ export function QuadratureWorkspace() {
         </label>
         <label className="calculus-control">
           Lower bound
-          <input
+          <FormattedInput
             aria-label="Lower bound"
             inputMode="decimal"
             value={lower}
@@ -55,7 +56,7 @@ export function QuadratureWorkspace() {
         </label>
         <label className="calculus-control">
           Upper bound (number or pi)
-          <input
+          <FormattedInput
             aria-label="Upper bound (number or pi)"
             inputMode="decimal"
             value={upper}

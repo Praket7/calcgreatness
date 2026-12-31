@@ -1,3 +1,4 @@
+import { FormattedInput } from './FormattedInput'
 import { useState } from 'react'
 import { Play, RotateCcw } from 'lucide-react'
 import { solveNonlinearSystem, type SystemResult } from '../lib/nonlinearSystem'
@@ -137,7 +138,7 @@ export function NonlinearSystemWorkspace() {
             {equations.map((equation, index) => (
               <label key={index}>
                 F{index + 1}({variables.join(', ')})
-                <input
+                <FormattedInput
                   aria-label={`Equation ${index + 1}`}
                   spellCheck={false}
                   value={equation}

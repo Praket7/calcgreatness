@@ -1,3 +1,4 @@
+import { FormattedInput } from './FormattedInput'
 import { useEffect, useRef, useState } from 'react'
 import { Download, Play, Square } from 'lucide-react'
 import {
@@ -149,7 +150,7 @@ export function ExperimentWorkspace() {
           <fieldset disabled={running} className="experiment-inputs">
             <label className="experiment-expression">
               Expression{' '}
-              <input
+              <FormattedInput
                 value={config.expression}
                 onChange={(event) => update('expression', event.target.value)}
                 spellCheck={false}

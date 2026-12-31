@@ -1,3 +1,4 @@
+import { FormattedInput } from './FormattedInput'
 import { useMemo, useState } from 'react'
 import { integrateRegion } from '../lib/regionIntegration'
 
@@ -46,7 +47,7 @@ export function RegionIntegrationWorkspace() {
         <aside className="region-controls">
           <label className="calculus-control">
             Lower boundary y = f(x)
-            <input
+            <FormattedInput
               aria-label="Lower boundary function of x"
               value={lower}
               onChange={(e) => setLower(e.target.value)}
@@ -55,7 +56,7 @@ export function RegionIntegrationWorkspace() {
           </label>
           <label className="calculus-control">
             Upper boundary y = g(x)
-            <input
+            <FormattedInput
               aria-label="Upper boundary function of x"
               value={upper}
               onChange={(e) => setUpper(e.target.value)}

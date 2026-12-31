@@ -1,3 +1,4 @@
+import { FormattedInput } from './FormattedInput'
 import { useMemo } from 'react'
 import { Waves } from 'lucide-react'
 import { inverseLaplaceTransform, laplaceTransform } from '../lib/laplace'
@@ -44,7 +45,7 @@ export function LaplaceWorkspace() {
           </p>
           <label>
             Function f(t)
-            <input
+            <FormattedInput
               value={state.expression}
               onChange={(event) => setState((current) => ({ ...current, expression: event.target.value }))}
               aria-label="Function of t"
@@ -84,7 +85,7 @@ export function LaplaceWorkspace() {
           <p className="laplace-formula">ℒ⁻¹&#123;F(s)&#125; = f(t), for supported pole terms</p>
           <label>
             Expression in s
-            <input
+            <FormattedInput
               value={state.inverseExpression}
               onChange={(event) =>
                 setState((current) => ({ ...current, inverseExpression: event.target.value }))

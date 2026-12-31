@@ -1,3 +1,4 @@
+import { FormattedInput } from './FormattedInput'
 import { useState } from 'react'
 import { Check, Sigma } from 'lucide-react'
 import { factorRationalPolynomial, type Factorization } from '../lib/rationalFactorization'
@@ -57,7 +58,7 @@ function FactorExplorer() {
           <h2 id="pf-input-heading">Polynomial</h2>
           <label className="pf-field">
             Expression in x
-            <input
+            <FormattedInput
               value={expression}
               onChange={(event) => {
                 setExpression(event.target.value)

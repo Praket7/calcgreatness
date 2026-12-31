@@ -1,3 +1,4 @@
+import { FormattedInput } from './FormattedInput'
 import { useMemo, useState } from 'react'
 import { expandTaylor } from '../lib/series'
 
@@ -47,7 +48,7 @@ export function SeriesWorkspace() {
         >
           <label>
             Function f(x)
-            <input
+            <FormattedInput
               value={expression}
               onChange={(event) => setExpression(event.target.value)}
               spellCheck={false}

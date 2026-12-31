@@ -1,3 +1,4 @@
+import { FormattedInput } from './FormattedInput'
 import { useMemo, useState } from 'react'
 import { AudioLines } from 'lucide-react'
 import { analyzeFourier, analyzeTransform, type FourierAnalysis } from '../lib/fourier'
@@ -237,7 +238,7 @@ export function FourierWorkspace() {
         </div>
         <label className="signal-control">
           Function f(x)
-          <input
+          <FormattedInput
             className="fourier-expression"
             aria-label="Function of x"
             value={state.expression}

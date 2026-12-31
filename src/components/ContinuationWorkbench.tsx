@@ -1,3 +1,4 @@
+import { FormattedInput } from './FormattedInput'
 import { useState } from 'react'
 import { Activity, Waypoints } from 'lucide-react'
 import { continueRoot, type ContinuationResult } from '../lib/continuation'
@@ -100,7 +101,7 @@ export function ContinuationWorkbench({ onClose }: { onClose: () => void }) {
         </p>
         <label className="continuation-expression">
           Equation F(x, parameter)
-          <input
+          <FormattedInput
             aria-label="Equation F of x and parameter"
             value={form.expression}
             onChange={(event) => update('expression', event.target.value)}

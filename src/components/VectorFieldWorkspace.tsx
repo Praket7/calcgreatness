@@ -1,3 +1,4 @@
+import { FormattedInput } from './FormattedInput'
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { Crosshair, RotateCcw, ScanSearch } from 'lucide-react'
 import {
@@ -228,7 +229,7 @@ export function VectorFieldWorkspace() {
         </div>
         <label className="surface-expression">
           Horizontal component u(x, y)
-          <input
+          <FormattedInput
             aria-label="Horizontal component u of x and y"
             value={horizontal}
             onChange={(e) => setHorizontal(e.target.value)}
@@ -237,7 +238,7 @@ export function VectorFieldWorkspace() {
         </label>
         <label className="surface-expression">
           Vertical component v(x, y)
-          <input
+          <FormattedInput
             aria-label="Vertical component v of x and y"
             value={vertical}
             onChange={(e) => setVertical(e.target.value)}

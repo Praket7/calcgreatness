@@ -1,3 +1,4 @@
+import { FormattedInput } from './FormattedInput'
 import { useMemo, useState } from 'react'
 import { Activity, Play, RotateCcw } from 'lucide-react'
 import { optimizeBounded, type OptimizationDirection, type OptimizationResult } from '../lib/optimization'
@@ -207,7 +208,7 @@ function BoundedOptimizationWorkspace() {
           </label>
           <label className="opt-control">
             f(x)
-            <input
+            <FormattedInput
               aria-label="Objective function f of x"
               spellCheck={false}
               value={expression}

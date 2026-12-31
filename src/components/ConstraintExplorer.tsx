@@ -1,3 +1,4 @@
+import { FormattedInput } from './FormattedInput'
 import { useMemo, useState } from 'react'
 import { Plus, Trash2 } from 'lucide-react'
 import {
@@ -136,7 +137,7 @@ export function ConstraintExplorer() {
                 <label className="sr-only" htmlFor={`cx-expression-${row.id}`}>
                   Constraint {i + 1} polynomial
                 </label>
-                <input
+                <FormattedInput
                   id={`cx-expression-${row.id}`}
                   value={row.expression}
                   onChange={(e) => update(row.id, { expression: e.target.value })}

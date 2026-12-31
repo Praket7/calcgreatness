@@ -1,3 +1,4 @@
+import { FormattedInput } from './FormattedInput'
 import { useState } from 'react'
 import {
   continuedFraction,
@@ -56,7 +57,7 @@ export function RationalWorkspace() {
           <h2>Calculate</h2>
           <label className="rational-field">
             First value
-            <input
+            <FormattedInput
               value={leftInput}
               onChange={(event) => {
                 setLeftInput(event.target.value)
@@ -82,7 +83,7 @@ export function RationalWorkspace() {
           </label>
           <label className="rational-field">
             Second value
-            <input
+            <FormattedInput
               value={rightInput}
               onChange={(event) => {
                 setRightInput(event.target.value)

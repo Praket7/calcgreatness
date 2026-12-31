@@ -1,3 +1,4 @@
+import { FormattedInput } from './FormattedInput'
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { compileComplexFunction, domainColor, type ComplexPoint } from '../lib/domainColoring'
 import {
@@ -233,7 +234,7 @@ export function ComplexExplorer({ onClose }: { onClose: () => void }) {
             <div className="residue-controls">
               <label className="residue-function">
                 Rational function f(z)
-                <input
+                <FormattedInput
                   aria-label="Rational function f of z"
                   value={residueExpression}
                   maxLength={180}
@@ -445,7 +446,7 @@ export function ComplexExplorer({ onClose }: { onClose: () => void }) {
               </label>
               <label className="domain-expression">
                 Function f(z)
-                <input
+                <FormattedInput
                   value={expression}
                   maxLength={180}
                   spellCheck={false}
