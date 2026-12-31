@@ -26,6 +26,12 @@ Plot an equation, change a parameter and see what moves. CalcGreatness keeps the
 
 The [tool guide](docs/tools.md) includes the phone layout and search terms for the more specialized panels.
 
+## Entering math
+
+Type `sin(pi/4)` to display an editable stacked fraction. The slash and the backslash both create fractions in the math editor. Type a numerator, press either key, then enter the denominator. Use the right arrow to leave the fraction. Pasting plain expressions such as `y=sin(pi/4)` also formats them.
+
+LaTeX can be pasted directly into the editor. Other tool panels use plain text inputs.
+
 ## Saving your work
 
 **Save** keeps a named graph in this browser. Export a file before clearing site data or moving to another device. A share link embeds the graph in the URL. Anyone with that link can read it. Separate scientific tools can keep their own local inputs, which a graph link does not include.

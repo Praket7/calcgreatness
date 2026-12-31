@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useRef, useState } from 'react'
+import { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react'
 import { ArrowDownToLine, ArrowUp, BookOpen, Plus, Trash2 } from 'lucide-react'
 import {
   evaluateNotebook,
@@ -62,6 +62,13 @@ export function CalculationNotebook() {
   const [notebook, setNotebook] = useSpecializedState('notebook', false)
   const [saveError, setSaveError] = useState(false)
   const nameInputs = useRef(new Map<string, HTMLInputElement>())
+  const pendingFocus = useRef<string | null>(null)
+  useLayoutEffect(() => {
+    if (pendingFocus.current) {
+      nameInputs.current.get(pendingFocus.current)?.focus()
+      pendingFocus.current = null
+    }
+  }, [notebook.cells])
   const latestNotebook = useRef(notebook)
   latestNotebook.current = notebook
   const results = useMemo(() => evaluateNotebook(notebook), [notebook])
@@ -86,8 +93,8 @@ export function CalculationNotebook() {
   const addCell = () => {
     if (notebook.cells.length >= MAX_NOTEBOOK_CELLS) return
     const cell = newNotebookCell(notebook.cells.length)
+    pendingFocus.current = cell.id
     setNotebook((current) => ({ ...current, cells: [...current.cells, cell] }))
-    requestAnimationFrame(() => nameInputs.current.get(cell.id)?.focus())
   }
 
   return (

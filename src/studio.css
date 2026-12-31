@@ -425,3 +425,29 @@ math-field::part(menu-toggle) {
     flex-shrink: 0;
   }
 }
+
+/* Keep math glyphs crisp and controls steady as fractions grow. */
+.studio-main math-field {
+  font-size: 22px;
+  line-height: 1.4;
+  font-synthesis: none;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+  --caret-color: #245fd4;
+  --selection-background-color: #dbe8ff;
+}
+.studio-main .expression-row {
+  transition:
+    background-color 160ms ease,
+    border-color 160ms ease,
+    box-shadow 160ms ease;
+}
+.studio-main .math-input {
+  min-width: 0;
+}
+@media (prefers-reduced-motion: reduce) {
+  .studio-main .expression-row {
+    transition: none;
+  }
+}

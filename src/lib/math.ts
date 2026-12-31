@@ -598,3 +598,31 @@ export function findRoots(
   }
   return roots.sort((x, y) => x - y)
 }
+
+/** Format plain mathematical text for the expression editor without evaluating it. */
+export function formatPastedMath(source: string): string | null {
+  const input = source.trim()
+  if (!input || input.length > 2000 || !/^[\w\s.,()+\-*/^%=!]+$/.test(input)) return null
+  try {
+    const node = math.parse(input)
+    node.traverse((child) => {
+      if (
+        ![
+          'ConstantNode',
+          'SymbolNode',
+          'OperatorNode',
+          'FunctionNode',
+          'ParenthesisNode',
+          'AssignmentNode',
+          'ArrayNode',
+          'FunctionAssignmentNode',
+        ].includes(child.type)
+      ) {
+        throw new Error('Unsupported expression')
+      }
+    })
+    return node.toTex({ parenthesis: 'keep' })
+  } catch {
+    return null
+  }
+}

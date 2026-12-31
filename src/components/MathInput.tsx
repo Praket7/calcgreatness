@@ -1,5 +1,6 @@
 import { useEffect, useRef } from 'react'
 import { MathfieldElement } from 'mathlive'
+import { formatPastedMath } from '../lib/math'
 
 export interface MathInputHandle {
   insert: (latex: string) => void
@@ -24,6 +25,8 @@ export function MathInput({ latex, label, autoFocus, onChange, onEnter, onFocus 
     const el = new MathfieldElement()
     el.setAttribute('aria-label', label)
     el.mathVirtualKeyboardPolicy = 'manual'
+    el.smartMode = true
+    el.smartFence = true
     el.value = initial.current
     const handle = {
       insert: (s: string) => {
@@ -36,21 +39,39 @@ export function MathInput({ latex, label, autoFocus, onChange, onEnter, onFocus 
     const input = () => callbacks.current.onChange(el.value, el.getValue('ascii-math'))
     const focus = () => callbacks.current.onFocus(handle)
     const key = (e: KeyboardEvent) => {
+      if (e.key === '\\' && !e.ctrlKey && !e.metaKey && !e.altKey && el.mode === 'math') {
+        e.preventDefault()
+        e.stopImmediatePropagation()
+        el.insert('\\frac{#@}{#?}')
+        callbacks.current.onChange(el.value, el.getValue('ascii-math'))
+        return
+      }
       if (e.key === 'Enter') {
         e.preventDefault()
         callbacks.current.onEnter()
       }
     }
+    const paste = (event: ClipboardEvent) => {
+      const text = event.clipboardData?.getData('text/plain')
+      const latex = text && formatPastedMath(text)
+      if (!latex) return
+      event.preventDefault()
+      event.stopImmediatePropagation()
+      el.insert(latex, { format: 'latex', selectionMode: 'after' })
+      input()
+    }
+    el.addEventListener('paste', paste, true)
     el.addEventListener('input', input)
     el.addEventListener('focus', focus)
-    el.addEventListener('keydown', key)
+    el.addEventListener('keydown', key, true)
     host.current.appendChild(el)
     field.current = el
     if (autoFocus) requestAnimationFrame(() => el.focus())
     return () => {
+      el.removeEventListener('paste', paste, true)
       el.removeEventListener('input', input)
       el.removeEventListener('focus', focus)
-      el.removeEventListener('keydown', key)
+      el.removeEventListener('keydown', key, true)
       el.remove()
       field.current = null
     }

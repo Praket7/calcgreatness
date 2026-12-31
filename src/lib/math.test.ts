@@ -1,3 +1,4 @@
+import { formatPastedMath } from './math'
 import { describe, expect, it } from 'vitest'
 import {
   angleScope,
@@ -176,5 +177,14 @@ describe('degree-mode derivatives', () => {
     const result = compileExpression(expression)({ x: 0.25 })
 
     expect(result).toBeCloseTo(Math.PI * Math.cos(Math.PI / 4), 10)
+  })
+})
+
+describe('plain math formatting', () => {
+  it('formats fractions and functions without evaluating them', () => {
+    expect(formatPastedMath('sin(pi/4)')).toContain('\\frac{\\pi}{4}')
+    expect(formatPastedMath('y=sin(pi/4)')).toContain('\\sin')
+    expect(formatPastedMath('\\frac{1}{2}')).toBeNull()
+    expect(formatPastedMath('(')).toBeNull()
   })
 })
