@@ -1,0 +1,43 @@
+{
+  "name": "calcgreatness",
+  "version": "0.1.0",
+  "description": "Interactive graphing calculator, numerical workbenches and a scientific notebook for the browser.",
+  "scripts": {
+    "test": "vitest run",
+    "dev": "vite --host 0.0.0.0",
+    "build": "tsc -b && vite build",
+    "preview": "vite preview --host 0.0.0.0",
+    "test:watch": "vitest",
+    "e2e": "playwright test",
+    "format": "prettier --write src e2e vite.config.ts playwright.config.ts"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Praket7/calcgreatness.git"
+  },
+  "license": "MIT",
+  "type": "module",
+  "bugs": {
+    "url": "https://github.com/Praket7/calcgreatness/issues"
+  },
+  "homepage": "https://calcgreatness.vercel.app",
+  "dependencies": {
+    "lucide-react": "^1.97.0",
+    "mathjs": "^15.3.0",
+    "mathlive": "^0.112.1",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.66.1",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react": "^6.4.0",
+    "eslint": "^10.17.0",
+    "prettier": "^3.10.3",
+    "typescript": "^7.1.2",
+    "vite": "^8.4.6",
+    "vitest": "^5.1.2"
+  },
+  "private": true
+}
