@@ -1238,6 +1238,7 @@ function App() {
                         {KEY_GROUPS[keyGroup].map(([label, latex], i) => (
                           <button
                             key={i}
+                            data-tooltip={`Insert ${label} into the expression`}
                             onMouseDown={(e) => e.preventDefault()}
                             onClick={() => {
                               if (!input.current) {

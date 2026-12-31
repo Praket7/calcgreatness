@@ -451,3 +451,36 @@ math-field::part(menu-toggle) {
     transition: none;
   }
 }
+
+.button-tooltip {
+  position: fixed;
+  z-index: 10000;
+  max-width: min(280px, calc(100vw - 16px));
+  padding: 7px 11px;
+  border: 1px solid #394152;
+  border-radius: 7px;
+  background: #171d29;
+  color: #fff;
+  box-shadow: 0 4px 14px #10182826;
+  font:
+    500 12px/1.4 system-ui,
+    sans-serif;
+  text-align: center;
+  pointer-events: none;
+  animation: tooltip-appear 120ms ease-out;
+}
+@keyframes tooltip-appear {
+  from {
+    opacity: 0;
+    transform: translateY(2px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .button-tooltip {
+    animation: none;
+  }
+}
