@@ -448,7 +448,16 @@ export function searchCommands(query: string, context: string, commands = SCIENT
       .toLocaleLowerCase()
     return terms.every((term) => searchable.includes(term))
   })
-  return matches.sort(
-    (a, b) => Number(b.contexts?.includes(context) ?? false) - Number(a.contexts?.includes(context) ?? false),
-  )
+  const phrase = terms.join(' ')
+  function rank(command: ScientificCommand) {
+    const label = command.label.toLocaleLowerCase()
+    const title = label.replace(/^open /, '')
+    const contextual = Number(command.contexts?.includes(context) ?? false)
+    if (!phrase) return contextual
+    if (label === phrase || title === phrase) return 8 + contextual
+    if (label.startsWith(phrase) || title.startsWith(phrase)) return 6 + contextual
+    if (terms.every((term) => label.includes(term))) return 4 + contextual
+    return contextual
+  }
+  return matches.sort((a, b) => rank(b) - rank(a))
 }

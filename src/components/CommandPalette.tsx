@@ -25,9 +25,6 @@ export function CommandPalette({
     }
   }, [])
   useEffect(() => {
-    setSelected(0)
-  }, [query])
-  useEffect(() => {
     panel.current?.querySelector('[aria-selected="true"]')?.scrollIntoView({ block: 'nearest' })
   }, [selected, query])
   const run = (index = selected) => {
@@ -100,7 +97,10 @@ export function CommandPalette({
             aria-activedescendant={results[selected] ? `command-${results[selected].id}` : undefined}
             placeholder="Search scientific tools and actions…"
             value={query}
-            onChange={(event) => setQuery(event.target.value)}
+            onChange={(event) => {
+              setQuery(event.target.value)
+              setSelected(0)
+            }}
           />
           <kbd>ESC</kbd>
           <button
@@ -195,7 +195,7 @@ function CommandRow({
       aria-selected={active}
       id={`command-${command.id}`}
       className={`command-row${active ? ' active' : ''}`}
-      onMouseEnter={() => onSelect(index)}
+      onMouseMove={() => onSelect(index)}
       onClick={() => onRun(index)}
     >
       <span className="command-copy">

@@ -8,11 +8,10 @@ test('every scientific example opens from search and returns a result on mobile'
   for (const [name] of catalog) {
     await page.locator('.command-launcher').click()
     await page.getByRole('combobox', { name: 'Search commands' }).fill(name)
-    await page
-      .getByRole('option')
-      .filter({ has: page.getByText(name, { exact: true }) })
-      .click()
+    await expect(page.getByRole('option', { selected: true }).locator('strong')).toHaveText(name)
+    await page.keyboard.press('Enter')
     const dialog = page.getByRole('dialog', { name: 'Scientific lab', exact: true })
+    await expect(dialog.getByRole('heading', { name, exact: true })).toBeVisible()
     await expect(dialog.locator('output')).not.toBeEmpty()
     expect(await dialog.evaluate((el) => el.scrollWidth - el.clientWidth), name).toBeLessThanOrEqual(1)
     await page.keyboard.press('Escape')
